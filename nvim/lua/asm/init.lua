@@ -1,11 +1,7 @@
-local cc = require("user.cc")
-local ui = require("user.ui")
-
 local M = {}
 
 local LEVELS = { "0", "1", "2", "3", "s" }
 
--- x86 only; LLVM rejects this on a non-x86 host build
 local RUSTC_INTEL = "-Cllvm-args=--x86-asm-syntax=intel"
 
 local state = {}
@@ -18,9 +14,82 @@ local function find_up(from, name)
 	return vim.fs.find(name, { path = from, upward = true, type = "file" })[1]
 end
 
+local function db_entry(path)
+	local dirs = { find_up(vim.fs.dirname(path), "compile_commands.json") }
+	local root = vim.fs.root(path, { ".git", "CMakeLists.txt", "Makefile", "meson.build" })
+	if root then
+		for _, sub in ipairs({ "build", "out", "builddir" }) do
+			dirs[#dirs + 1] = root .. "/" .. sub .. "/compile_commands.json"
+		end
+	end
+
+	local want = vim.fs.normalize(path)
+	for _, db in ipairs(dirs) do
+		if db and vim.uv.fs_stat(db) then
+			local ok, data = pcall(vim.json.decode, table.concat(vim.fn.readfile(db), "\n"))
+			if ok and type(data) == "table" then
+				for _, e in ipairs(data) do
+					local f = e.file or ""
+					if not vim.startswith(f, "/") then
+						f = (e.directory or ".") .. "/" .. f
+					end
+					if vim.fs.normalize(f) == want then
+						return e
+					end
+				end
+			end
+		end
+	end
+end
+
+local DROP_PAIR = { ["-o"] = true, ["-MF"] = true, ["-MT"] = true, ["-MQ"] = true }
+local DROP = { ["-c"] = true, ["-MD"] = true, ["-MMD"] = true, ["-MP"] = true, ["-S"] = true }
+
+local function strip(args)
+	local out, skip = {}, false
+	for _, a in ipairs(args) do
+		if skip then
+			skip = false
+		elseif DROP_PAIR[a] then
+			skip = true
+		elseif not (DROP[a] or a:match("^%-O") or a:match("^%-g%d?$")) then
+			out[#out + 1] = a
+		end
+	end
+	return out
+end
+
+local c23
+
+-- GCC 13 rejects -std=c23 but accepts -std=c2x, the name it had before C23 was final.
+local function c_std(cwd)
+	if c23 == nil then
+		local ok, res = pcall(function()
+			local probe = { "cc", "-std=c23", "-fsyntax-only", "-x", "c", "-" }
+			return vim.system(probe, { cwd = cwd, stdin = "" }):wait()
+		end)
+		c23 = ok and res.code == 0
+	end
+	return c23 and "-std=c23" or "-std=c2x"
+end
+
+local function cc_base(path, ft)
+	local e = db_entry(path)
+	if e then
+		return strip(e.arguments or vim.split(e.command or "", "%s+", { trimempty = true })), e.directory
+	end
+	return {
+		ft == "cpp" and "c++" or "cc",
+		ft == "cpp" and "-std=c++23" or c_std(vim.fs.dirname(path)),
+		path,
+	},
+		vim.fs.dirname(path)
+end
+
+M._cc_base = cc_base
+
 local x86 = {}
 
---- asks the compiler, not the host: a cross gcc for xtensa rejects -masm=intel on an x86 box too
 local function targets_x86(probe, cwd)
 	local key = probe[1] or ""
 	if x86[key] == nil then
@@ -33,7 +102,6 @@ local function targets_x86(probe, cwd)
 	return x86[key]
 end
 
----@return string[] argv, string cwd, string? outfile
 local function build(path, ft, level)
 	if ft == "rust" then
 		local out = vim.fn.tempname() .. ".s"
@@ -60,7 +128,7 @@ local function build(path, ft, level)
 		return argv, cwd, out
 	end
 
-	local argv, cwd = cc.base(path, ft)
+	local argv, cwd = cc_base(path, ft)
 	vim.list_extend(argv, { "-S", "-g", "-O" .. level })
 	if targets_x86({ argv[1], "-dumpmachine" }, cwd) then
 		argv[#argv + 1] = "-masm=intel"
@@ -69,7 +137,6 @@ local function build(path, ft, level)
 	return argv, cwd, nil
 end
 
---- DWARF file ids naming `path`; the filename is the last quoted string on a `.file` line
 local function our_file_ids(lines, path)
 	local base, ids, seen = vim.fs.basename(path), {}, false
 	for _, l in ipairs(lines) do
@@ -130,7 +197,6 @@ local function extract(lines, path, l1, l2, src)
 		end
 	end
 
-	-- debug-range labels (.LVL, .LBB, .Ltmp) are never jumped to, so this drops them
 	local refd = {}
 	for _, it in ipairs(items) do
 		if it.kind == "insn" then
@@ -162,10 +228,35 @@ local function extract(lines, path, l1, l2, src)
 	return out
 end
 
+local function render(buf, lines)
+	vim.bo[buf].modifiable = true
+	vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+	vim.bo[buf].modifiable = false
+	vim.bo[buf].modified = false
+end
+
+local function geometry()
+	local w = math.min(100, math.floor(vim.o.columns * 0.8))
+	local h = math.min(40, math.floor(vim.o.lines * 0.8))
+	return {
+		relative = "editor",
+		width = w,
+		height = h,
+		row = math.floor((vim.o.lines - h) / 2) - 1,
+		col = math.floor((vim.o.columns - w) / 2),
+		style = "minimal",
+		border = "rounded",
+	}
+end
+
 local function retitle(s, tail)
-	if s then
-		ui.retitle(s.win, ("%s  %d-%d  -O%s  ·  %s"):format(vim.fs.basename(s.path), s.l1, s.l2, s.level, tail))
+	if not (s and vim.api.nvim_win_is_valid(s.win)) then
+		return
 	end
+	local cfg = geometry()
+	cfg.title = (" %s  %d-%d  -O%s  ·  %s "):format(vim.fs.basename(s.path), s.l1, s.l2, s.level, tail)
+	cfg.title_pos = "left"
+	vim.api.nvim_win_set_config(s.win, cfg)
 end
 
 local function run(buf)
@@ -181,14 +272,13 @@ local function run(buf)
 
 	vim.system(argv, { cwd = cwd, text = true }, function(res)
 		vim.schedule(function()
-			-- a faster compile launched later must not be overwritten by this one
 			if not vim.api.nvim_buf_is_valid(buf) or state[buf] ~= s or s.gen ~= gen then
 				return
 			end
 
 			if res.code ~= 0 then
 				vim.bo[buf].filetype = ""
-				ui.render(buf, vim.split(vim.trim(res.stderr or "compile failed"), "\n"))
+				render(buf, vim.split(vim.trim(res.stderr or "compile failed"), "\n"))
 				retitle(s, "failed")
 				return
 			end
@@ -214,7 +304,7 @@ local function run(buf)
 			end
 
 			vim.bo[buf].filetype = "asm"
-			ui.render(buf, body)
+			render(buf, body)
 			retitle(s, "[+/-] level  [R] rerun  [q] close")
 		end)
 	end)
@@ -250,7 +340,7 @@ function M.show(l1, l2)
 	local src = vim.api.nvim_buf_get_lines(src_buf, 0, -1, false)
 
 	local buf = vim.api.nvim_create_buf(false, true)
-	local win = vim.api.nvim_open_win(buf, true, ui.geometry())
+	local win = vim.api.nvim_open_win(buf, true, geometry())
 
 	vim.bo[buf].bufhidden = "wipe"
 	vim.wo[win].wrap = false
@@ -295,7 +385,6 @@ function M.show(l1, l2)
 	run(buf)
 end
 
---- Line range of the function enclosing the cursor
 local function enclosing_fn()
 	local ok, node = pcall(vim.treesitter.get_node)
 	if not ok or not node then
@@ -311,13 +400,21 @@ local function enclosing_fn()
 	end
 end
 
-function M.setup()
+function M.setup(opts)
+	opts = opts or {}
+	local key = opts.key or "<leader>a"
+
 	vim.api.nvim_create_user_command("Asm", function(o)
 		M.show(o.line1, o.line2)
 	end, { range = true, desc = "Assembly for the selected lines" })
 
-	vim.keymap.set("x", "<leader>a", ":Asm<CR>", { silent = true, desc = "[A]ssembly for selection" })
-	vim.keymap.set("n", "<leader>a", function()
+	vim.api.nvim_create_user_command("SSort", function(o)
+		local r = o.range > 0
+		require("asm.unpad").run(r and o.line1 or nil, r and o.line2 or nil)
+	end, { range = true, desc = "Reorder struct fields to minimize padding" })
+
+	vim.keymap.set("x", key, ":Asm<CR>", { silent = true, desc = "[A]ssembly for selection" })
+	vim.keymap.set("n", key, function()
 		local l1, l2 = enclosing_fn()
 		M.show(l1 or vim.fn.line("."), l2 or vim.fn.line("."))
 	end, { desc = "[A]ssembly for the function under the cursor" })

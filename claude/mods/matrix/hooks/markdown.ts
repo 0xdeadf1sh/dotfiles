@@ -102,10 +102,38 @@ export function parse(source: string): Block[] {
   return blocks
 }
 
-export function tableLines(header: string[], rows: string[][]): string[] {
-  const width = header.length
-  const all = [header, ...rows].map(r => Array.from({ length: width }, (_, c) => r[c] ?? ''))
-  const widths = Array.from({ length: width }, (_, c) => Math.max(...all.map(r => r[c]!.length)))
-  const line = (r: string[]) => r.map((cell, c) => cell.padEnd(widths[c]!)).join('  ')
-  return [line(all[0]!), widths.map(w => '─'.repeat(w)).join('  '), ...all.slice(1).map(line)]
+const ZERO_WIDTH = /[̀-ͯ​-‏⁠︀-️]|\p{Mn}|\p{Me}|\p{Cc}/u
+
+function isWide(cp: number): boolean {
+  return (
+    (cp >= 0x1100 && cp <= 0x115f) ||
+    (cp >= 0x2e80 && cp <= 0xa4cf && cp !== 0x303f) ||
+    (cp >= 0xac00 && cp <= 0xd7a3) ||
+    (cp >= 0xf900 && cp <= 0xfaff) ||
+    (cp >= 0xfe30 && cp <= 0xfe4f) ||
+    (cp >= 0xff00 && cp <= 0xff60) ||
+    (cp >= 0xffe0 && cp <= 0xffe6) ||
+    (cp >= 0x1f300 && cp <= 0x1f64f) ||
+    (cp >= 0x1f900 && cp <= 0x1f9ff) ||
+    (cp >= 0x20000 && cp <= 0x3fffd)
+  )
+}
+
+export function cellWidth(text: string): number {
+  let w = 0
+  for (const ch of text) {
+    if (ZERO_WIDTH.test(ch)) continue
+    w += isWide(ch.codePointAt(0)!) ? 2 : 1
+  }
+  return w
+}
+
+export type TableLayout = { widths: number[]; header: string[]; rows: string[][] }
+
+export function tableLayout(header: string[], rows: string[][]): TableLayout {
+  const n = header.length
+  const pad = (r: string[]) => Array.from({ length: n }, (_, c) => r[c] ?? '')
+  const all = [header, ...rows].map(pad)
+  const widths = Array.from({ length: n }, (_, c) => Math.max(1, ...all.map(r => cellWidth(r[c]!))))
+  return { widths, header: all[0]!, rows: all.slice(1) }
 }

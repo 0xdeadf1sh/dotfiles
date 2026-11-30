@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
 import { agentInput, SPIN, tallyLine } from './agents'
-import { parse, tableLines, type Span } from './markdown'
+import { parse, tableLayout, type Span } from './markdown'
 import { LIME, Rain } from './rain'
 
 const BAND_ROWS = 3
@@ -158,12 +158,28 @@ export const register: Register = on => {
           )
         case 'code': return <Code source={b.source} language={b.language} />
         case 'table': {
-          const [head, rule, ...body] = tableLines(b.header, b.rows)
+          const { widths, header, rows } = tableLayout(b.header, b.rows)
+          // Same basis and shrink in every row, so the engine shrinks each row alike.
+          const row = (cells: string[], r: number, color: string, bold?: boolean) => (
+            <Box key={`row-${r}`} flexDirection="row" columnGap={2}>
+              {cells.map((cell, c) => (
+                <Box key={`cell-${r}-${c}`} width={widths[c]} flexShrink={1}>
+                  <Text color={color} bold={bold} wrap="wrap">{cell}</Text>
+                </Box>
+              ))}
+            </Box>
+          )
           return (
             <Box flexDirection="column">
-              <Text color={GREEN.heading} bold wrap="truncate-end">{head}</Text>
-              <Text color={GREEN.dim} wrap="truncate-end">{rule}</Text>
-              {body.map(row => <Text color={GREEN.body} wrap="truncate-end">{row}</Text>)}
+              {row(header, 0, GREEN.heading, true)}
+              <Box key="rule" flexDirection="row" columnGap={2}>
+                {widths.map((w, c) => (
+                  <Box key={`rule-${c}`} width={w} flexShrink={1} height={1} overflow="hidden">
+                    <Text color={GREEN.dim} wrap="wrap">{'─'.repeat(w)}</Text>
+                  </Box>
+                ))}
+              </Box>
+              {rows.map((cells, i) => row(cells, i + 1, GREEN.body))}
             </Box>
           )
         }

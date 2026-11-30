@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import { agentInput, tallyLine } from './agents'
-import { parse, plain, tableLines } from './markdown'
+import { cellWidth, parse, plain, tableLayout } from './markdown'
 import { base64, Rain } from './rain'
 
 const BAND = {
@@ -47,12 +47,14 @@ test('parse splits headings, lists, fences and tables', () => {
   expect(parse('```py\nopen fence').at(-1)).toEqual({ kind: 'code', language: 'py', source: 'open fence' })
 })
 
-test('table columns align to the widest cell, markup stripped', () => {
-  expect(tableLines(['a', 'long header'], [['`x`', 'y']].map(r => r.map(plain)))).toEqual([
-    'a  long header',
-    '─  ───────────',
-    'x  y          ',
-  ])
+test('table widths count display cells, markup stripped, short rows padded', () => {
+  expect(tableLayout(['a', 'long header'], [['`x`', 'y'], ['z']].map(r => r.map(plain)))).toEqual({
+    widths: [1, 11],
+    header: ['a', 'long header'],
+    rows: [['x', 'y'], ['z', '']],
+  })
+  expect(tableLayout(['名前'], [['é'], ['']]).widths).toEqual([4])
+  expect(cellWidth('é')).toBe(1)
 })
 
 test('a reply draws code through Code and text in greens', async $ => {
@@ -64,7 +66,10 @@ test('a reply draws code through Code and text in greens', async $ => {
   })
   expect((await reply.find({ type: 'Code' }))?.props).toMatchObject({ language: 'rust', source: 'fn main() {}' })
   expect((await reply.find({ type: 'Text', text: /^Title$/ }))?.props).toMatchObject({ color: '#00ff41', bold: true })
-  expect(await reply.find({ type: 'Text', text: /^x {2}y/ })).toBeDefined()
+  expect((await reply.find({ key: 'cell-0-1' }))?.props).toMatchObject({ width: 11, flexShrink: 1 })
+  expect((await reply.find({ type: 'Text', text: /^long header$/ }))?.props).toMatchObject({ wrap: 'wrap' })
+  expect((await reply.find({ key: 'cell-1-0' }))?.props).toMatchObject({ width: 1, flexShrink: 1 })
+  expect(await reply.find({ type: 'Text', text: /^x$/ })).toBeDefined()
 })
 
 test('the band draws a 3-row Raster as wide as the band', async $ => {

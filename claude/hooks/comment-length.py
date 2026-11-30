@@ -405,9 +405,32 @@ def walk(root, since, deadline, cap=WALK_CAP):
     return out
 
 
+def pruned(path):
+    return any(part in PRUNE for part in os.path.dirname(path).split(os.sep))
+
+
+def gitignored(paths):
+    by_dir = {}
+    for p in paths:
+        by_dir.setdefault(os.path.dirname(p), []).append(p)
+    out = set()
+    for d, ps in by_dir.items():
+        try:
+            r = subprocess.run(["git", "-C", d, "check-ignore", "-z", "--stdin"],
+                               input="\0".join(ps).encode(), capture_output=True, timeout=5)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if r.returncode == 0:
+            out.update(os.fsdecode(s) for s in r.stdout.split(b"\0") if s)
+    return out
+
+
 def check_files(state, paths, deadline):
     out, skipped = [], 0
+    ignored = gitignored([p for p in paths if not pruned(p)])
     for p in paths:
+        if pruned(p) or p in ignored:
+            continue
         if time.monotonic() > deadline:
             skipped += 1
             continue
@@ -632,6 +655,14 @@ def on_post_bash(state, ti, cwd, tool_use_id):
              if os.path.isfile(p)}
     files.update(os.path.realpath(p) for p in walk(cwd, t0 - 1, deadline))
     files = sorted(files)
+    # Pre-hook resolves names against the cwd before any `cd`; unchanged files may lack a baseline.
+    for p in files:
+        try:
+            unchanged = os.path.getmtime(p) < t0
+        except OSError:
+            continue
+        if unchanged:
+            record(state, p, lang_for(p))
     state.touch(files)
     out = check_files(state, files, deadline)
     if out:

@@ -1,0 +1,10 @@
+{
+  "name": "opengame-mobile",
+  "digest": "fb00c58e0998936f79acf4e4b7902afdc1b693478c24ec1fbda54369c77ef0ff",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "eebbf295117f496c47c16f7ecc6bd153056e5c7fa31cfc6783dee5bb60ef5bb9"
+    }
+  ]
+}

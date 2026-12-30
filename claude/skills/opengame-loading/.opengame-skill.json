@@ -1,0 +1,18 @@
+{
+  "name": "opengame-loading",
+  "digest": "447deb4c5fe7eda60bd6f25885ca2ebd2ae8d89a609a95fd3a3c93d4bf6250ea",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "4aa6aff0c066d3bc204648ac3586b49f59846ccbe603421f309d6655231f79dd"
+    },
+    {
+      "path": "helpers/loading-count.mjs",
+      "sha256": "a369663786abcea1b3ca5964fb4ece00ef02197b121239eeb5a9a7510ce6de2b"
+    },
+    {
+      "path": "references/threejs.md",
+      "sha256": "c4d5bb54b7d0b47e07f7f800559f8210a519692ffa0a0a196cd27eaefadf20dc"
+    }
+  ]
+}

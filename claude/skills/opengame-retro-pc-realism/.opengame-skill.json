@@ -1,0 +1,82 @@
+{
+  "name": "opengame-retro-pc-realism",
+  "digest": "5eeff627cba778cdb354459b2fb64139b1a3d30e13af190a7b42f2853488b68c",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "46e6b974b0da5b68ed4c92e654d5fd003f4e3ce851405483b9bc7935c7d1270b"
+    },
+    {
+      "path": "helpers/buttons.mjs",
+      "sha256": "8d1998cb331bd8d5514e7e6f2333948db4aacddc3b8f9402831417f50d031d2c"
+    },
+    {
+      "path": "helpers/climate.mjs",
+      "sha256": "4618a5b62ffced6378dda2c02d20a5c0a1765a134eb1e39e9dcecd3c9ec8c65a"
+    },
+    {
+      "path": "helpers/figure.mjs",
+      "sha256": "1bc6628e9f3b1801affdea8d4a432ad69a3fcff3a7323365338a3bea2ec14f7d"
+    },
+    {
+      "path": "helpers/form.mjs",
+      "sha256": "2d0804740c3b9209c5743fded9b80bb50397d688d592f0c5005c169aac371475"
+    },
+    {
+      "path": "helpers/garment.mjs",
+      "sha256": "1c0138ae4c27d2f5cc15428eb274dc03e541d73ee290ec80f00229d1eb804497"
+    },
+    {
+      "path": "helpers/interface.mjs",
+      "sha256": "c62d0b1c56a2b88d40a12cfe1f59694707f318c1cb0108c12897bc028b026c0b"
+    },
+    {
+      "path": "helpers/motion.mjs",
+      "sha256": "9e7a7fc4e2236886c9e45161960190df1a578aa1d460e707b97eaf050e7f1c8d"
+    },
+    {
+      "path": "helpers/pickup.mjs",
+      "sha256": "c408efd071858fcee095e7baaabd7d2d745359df92b1ae05521d4ee941bb9d3a"
+    },
+    {
+      "path": "helpers/portrait.mjs",
+      "sha256": "a1153e364acfde5209a5972f8329edd301fc72cc1c673337de7e4cab599d9459"
+    },
+    {
+      "path": "helpers/street.mjs",
+      "sha256": "287ef5982f82abbae7eb0176e56ec3b80c45817f14e73f561f0de032dd8d032f"
+    },
+    {
+      "path": "helpers/tube.mjs",
+      "sha256": "2133bb07cc25a0106026f5a234e671681c12ef17aac34a7ec8c81b7b73db92f4"
+    },
+    {
+      "path": "helpers/weather.mjs",
+      "sha256": "499fc964daf727e7e7192f1cd368d8cf17fb80fd4a7ac60a4b87b55f1104b066"
+    },
+    {
+      "path": "helpers/workshop.mjs",
+      "sha256": "8b9e7c3f51acdf1a65db00e949396138985ea948a2e89a2492db9b967fbafe76"
+    },
+    {
+      "path": "references/art.md",
+      "sha256": "2fcc16d748b3a6b2c6419c68be7ef55caec5438c78ed0cecc294ff1894917838"
+    },
+    {
+      "path": "references/build.md",
+      "sha256": "2263def007ce0077f9368e5d8fdb6211fab23e4a2dbae3a3f6f7399167c25e22"
+    },
+    {
+      "path": "references/interface.md",
+      "sha256": "c90d4b3c858768ea127bb9922e1458b3426e6609443e5b67ef5f94aaebed06df"
+    },
+    {
+      "path": "references/play.md",
+      "sha256": "dc8e19d34e46938b7f37d27b2642d3d43e5747b298b0320795940f781d3f8647"
+    },
+    {
+      "path": "references/proof.md",
+      "sha256": "b96086215621acb74ea7e1f3ec0670888d14b024ff9a2adbb85bb4b062c38e13"
+    }
+  ]
+}

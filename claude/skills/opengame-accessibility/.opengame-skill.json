@@ -1,0 +1,10 @@
+{
+  "name": "opengame-accessibility",
+  "digest": "a50e00ea58215787fc93e4129fd115a5608dfe725d8ce33c86a222efa8a9973b",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "044a114516188c1c58cc39d5bee332fe66ee806a197bf0eac9f5c033a4bf53c7"
+    }
+  ]
+}

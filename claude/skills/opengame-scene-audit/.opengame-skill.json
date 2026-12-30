@@ -1,0 +1,14 @@
+{
+  "name": "opengame-scene-audit",
+  "digest": "61fa3eee75da7f6b560333b0d2c96621370e113a0e0d809b2747a58c8b3f584a",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "bf437236bf32ad161941f4c527cc908e45e01ca587e9fd56281360262e023972"
+    },
+    {
+      "path": "helpers/scene-audit.js",
+      "sha256": "e0184e6c69c6d447455deef6ef28ac9f00bdaad323058839cfe86b2897463d2b"
+    }
+  ]
+}

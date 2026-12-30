@@ -1,0 +1,18 @@
+{
+  "name": "opengame-capture",
+  "digest": "2caca61f630e458feb29d5c499f7f5645db4e6c432e133e5dd4c152cf92f0d15",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "619be9fc76527923983a4de1f887861d15f263d899191b6de2d3bf1931d64802"
+    },
+    {
+      "path": "references/pipeline.md",
+      "sha256": "a61ee4ae67672bd921c6a85a5c91d31992cc54a9088c0cfdcd4693825b1edbcd"
+    },
+    {
+      "path": "references/threejs.md",
+      "sha256": "0d30dd90c772a67093f6b3d97372f502ee5f4394334db2469152b3009b007c12"
+    }
+  ]
+}

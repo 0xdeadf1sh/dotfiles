@@ -1,0 +1,14 @@
+{
+  "name": "opengame-verification",
+  "digest": "5037d86943d628fe86b6988c0274ce60bead1bcba106c3a5a2116c01db51bfe2",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "f75d95de77133270286c80321ee00fec7de3ea0d64e102a78702a05aad454c91"
+    },
+    {
+      "path": "helpers/browser-evidence.mjs",
+      "sha256": "f3de911d9c6027f66ef4642047d53954ee8123bc4a19dc4955a1b68b8aa83eee"
+    }
+  ]
+}

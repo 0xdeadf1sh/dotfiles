@@ -1,0 +1,42 @@
+{
+  "name": "opengame-brush-stroke-shader-style",
+  "digest": "5757f0ace9a43d6ab09ded42889ae9e6296a08a58d09876b1652a7f3673cff55",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "cbb29f60136ccfb6e5aa1ad92421a1d1aab3f747d6e5b2ee93af8b3e45759658"
+    },
+    {
+      "path": "helpers/brush-check.mjs",
+      "sha256": "b7a0b0358883e29e76592784e9c724f34f73d515b51a4d114ccd5b357cdf9e7b"
+    },
+    {
+      "path": "helpers/brush-core.js",
+      "sha256": "1a28bdf6777ff8e0d4189b6af612dd5e387ba88ea031d916f4d5a18b8fcc1f79"
+    },
+    {
+      "path": "helpers/brush-hud.js",
+      "sha256": "c0a06908378497b656b59ca7330cb30a714ed7addee7f374060beae751e0e4ff"
+    },
+    {
+      "path": "helpers/brush-looks.js",
+      "sha256": "a90bf320ba278ead6b227159e127accf6e9ac7443ad8bf9a7115a15cb5f394c9"
+    },
+    {
+      "path": "helpers/brush-three.js",
+      "sha256": "08a13ba4dcd0ae545b6306b613d5c08739aae2a1c8590cca7e688610281e0425"
+    },
+    {
+      "path": "references/engines.md",
+      "sha256": "4f40ada27441d060768071f694c29f9c61f9f0490959c83e4abe1081fe6d4e8a"
+    },
+    {
+      "path": "references/method.md",
+      "sha256": "c3d603d2e23e41030ef7db186ed1859ab6e98aad70c8c01f29685b137c8e3981"
+    },
+    {
+      "path": "references/values.md",
+      "sha256": "bc62c8413f8ad9885be6433a3564040607907ee7109f47a403c1ae5748f6bb19"
+    }
+  ]
+}

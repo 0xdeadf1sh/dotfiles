@@ -1,0 +1,14 @@
+{
+  "name": "opengame-lighting",
+  "digest": "22b8c431338c5c104d7eb6fa51f76d3d739121f79fe323c532572b4432eda311",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "04c57c4d0f484d7495df5d247ee60137be8170078fc96b9b64ce408fc75ad815"
+    },
+    {
+      "path": "helpers/light-pool.js",
+      "sha256": "06f4e72f32865f8d8bfbc3512c25549a5806f6cde99a35432049e7961302c6a8"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "opengame-low-poly-realism-style",
+  "digest": "d88a78432cb0afc4357b16b69ce594e5bc477d56d87574e845dfc7d4c4f62036",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "962d9e6ea4635c53e981e450dde5c0dc4f29cda54ec092cd1d21561887bc979f"
+    },
+    {
+      "path": "helpers/arcade.mjs",
+      "sha256": "a6982d14c54b51bb524ac5c6a9ac0f6def96d7113933a181af18bb05a5bfd398"
+    },
+    {
+      "path": "helpers/figure.mjs",
+      "sha256": "74cc3977552c86bd5817a9fef8c0bcad1dbbe9f7ca125ef3f41587f726e31560"
+    },
+    {
+      "path": "helpers/form.mjs",
+      "sha256": "2d0804740c3b9209c5743fded9b80bb50397d688d592f0c5005c169aac371475"
+    },
+    {
+      "path": "helpers/garment.mjs",
+      "sha256": "1c0138ae4c27d2f5cc15428eb274dc03e541d73ee290ec80f00229d1eb804497"
+    },
+    {
+      "path": "helpers/match.mjs",
+      "sha256": "c8ef089107c8c398cccd8a13f4daa3e7294b76559a5c3812b87d2472390344a7"
+    },
+    {
+      "path": "helpers/portrait.mjs",
+      "sha256": "a1153e364acfde5209a5972f8329edd301fc72cc1c673337de7e4cab599d9459"
+    },
+    {
+      "path": "helpers/tube-core.js",
+      "sha256": "69d44b823750cec3d596a10423c9d39b784dc13371ffc36a71dea6c2d45efadf"
+    },
+    {
+      "path": "helpers/tube-three.js",
+      "sha256": "e8df6604dbf33b04104995614fd624c95d4f9d26f866425780028ef168df5ebb"
+    },
+    {
+      "path": "helpers/verify.mjs",
+      "sha256": "45859b3dcde7c6c7dae00ad9078c3aa6ed04bf8be29472861dd05f9334145ac4"
+    },
+    {
+      "path": "helpers/views.mjs",
+      "sha256": "0ad36676d292ace51d5137f58c69a424c0185f91d94cc309b7737ab8ef5b0b6a"
+    },
+    {
+      "path": "references/checks.md",
+      "sha256": "822569fbb53888ff03026b7f877a5eee8276f5c3f18c12cb39fd20db6a435190"
+    },
+    {
+      "path": "references/engines.md",
+      "sha256": "3ca4edf8758571fa071faa5d0596667227f40b799de74d9917874448cd391a83"
+    },
+    {
+      "path": "references/genres.md",
+      "sha256": "632502c5c23b498d0b274b9df80c7bb764723b28c9d28f902e0e3c4129be6637"
+    },
+    {
+      "path": "references/humans.md",
+      "sha256": "e7aff9d1b9bcdfdbf930ad825eb68c06c0c146c83d7f8f6276c207fd5d447a7c"
+    },
+    {
+      "path": "references/matching.md",
+      "sha256": "50ecb7ef0f9e17a8f9699831e5092c3ddddf57207c82cb7c90b92b3af9ff5734"
+    },
+    {
+      "path": "references/play.md",
+      "sha256": "76cb5a876dd4f227553e32a5cfe459e8d15a7978b894d487e89ce7e98cf0cb67"
+    },
+    {
+      "path": "references/surfaces.md",
+      "sha256": "0638b834af74c7a9ff241544906a24819c54f8c052957bef57920c660d92ba7b"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "opengame-performance",
+  "digest": "07c1882634eb06c00c43cd3c48831b6f78dd5610eeb423a9e00a1886e6f2182a",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "8c22c63f7222a2fedda2ea420757f6b3773dee9804b79a6b7218a4d77079c931"
+    },
+    {
+      "path": "helpers/landing-pacer.mjs",
+      "sha256": "d9cc0ac7cb268eb81c97f4c279f7d0eb341bf4b2c4ce1d95e6dff0382b93e9a7"
+    },
+    {
+      "path": "references/measuring.md",
+      "sha256": "9ae28e9094c00024e2d264c19c7991bbcd7038f6eea36ee381eed614781606f7"
+    },
+    {
+      "path": "references/webgpu.md",
+      "sha256": "dd3d9d83f978ddff5a44854ded59630e434d9e5ff6cab74ead8fc260d0f44448"
+    }
+  ]
+}

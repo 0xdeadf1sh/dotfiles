@@ -1,0 +1,18 @@
+{
+  "name": "opengame-rhythm",
+  "digest": "f032b2429ba52d0f1472fdba1b7c1445d911b02b5375f39c61eefa39445067d4",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "a231b1aee46d01ac3e652dc3521efef6e0a7ed183607ea93bc94d65502f5ffe6"
+    },
+    {
+      "path": "references/charting.md",
+      "sha256": "ed406d694b5d267731ffba74983efc69781aa5edee73ef3ec4e1659208bf3042"
+    },
+    {
+      "path": "references/timing.md",
+      "sha256": "6abe502e7b463d778aabed0695743139af7d0c124fa48a1ec1b60883bb82e08b"
+    }
+  ]
+}

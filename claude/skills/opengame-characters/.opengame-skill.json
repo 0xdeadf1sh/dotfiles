@@ -1,0 +1,22 @@
+{
+  "name": "opengame-characters",
+  "digest": "ac05537f449788b3572c068177fc20e5e45e16775739ebcb1034fd4b73a96072",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "27a67d2595a6075943ded7d86a5d76948c8973c93bcbb262180e7e0e0f8be242"
+    },
+    {
+      "path": "references/first-person-body.md",
+      "sha256": "9864196991ffaef43c65ed3982a8948a8f30aa32330df63e0d51f5218da70c51"
+    },
+    {
+      "path": "references/integration.md",
+      "sha256": "e11d18459029e10427b7b252d79ddc493305b5726976169f838d6406b9a32898"
+    },
+    {
+      "path": "references/player-og.md",
+      "sha256": "008146ee4704db17e5885ab671e7e6f6da984975be56b9af321e60a5f386274b"
+    }
+  ]
+}

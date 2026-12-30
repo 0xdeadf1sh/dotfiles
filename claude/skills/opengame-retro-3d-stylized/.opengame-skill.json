@@ -1,0 +1,26 @@
+{
+  "name": "opengame-retro-3d-stylized",
+  "digest": "aefd4ff6c8f4f0bd60f9571f8a39d81f5bc789b699594ebb07db6dc522eada86",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "f8b83f26ce7e4828c105ff9308586a1144ef14ea0c21dc48a8b0d58d50e18c91"
+    },
+    {
+      "path": "helpers/check.mjs",
+      "sha256": "5fd4cd731f6729fe3cd00783250d6b477bccda19d608c715e243d0de370c5db1"
+    },
+    {
+      "path": "helpers/display.js",
+      "sha256": "d2dfe873133d2d899020a518e8cbd68f554dde53120d277e4ba9629fcd93f64b"
+    },
+    {
+      "path": "references/art.md",
+      "sha256": "d81bbe017a029fd60c4bb2f90783a4cdab36f539e18dcb67f228836f890217c8"
+    },
+    {
+      "path": "references/engines.md",
+      "sha256": "f8c80b2e00784d7b4cbda12da8cb2ce017c8dd23171fa8e56727647bc188fe16"
+    }
+  ]
+}

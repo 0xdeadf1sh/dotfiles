@@ -1,0 +1,66 @@
+{
+  "name": "opengame-retro-cel-shaded",
+  "digest": "11f4953a6cd74f8f79174af40d0d62da634be8975b2ae63e5685b382c5aeef4a",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "976e5f4e9ffed9294f12571238f431ed9cb12c09dd4136edb00bb947c5b0684e"
+    },
+    {
+      "path": "helpers/cast.mjs",
+      "sha256": "46208a644398325a01ebaba8f8aebf729c755690bfa88a3fc9ba0666827411f3"
+    },
+    {
+      "path": "helpers/coast.mjs",
+      "sha256": "1aa46589c3261348c94b23cec7747fe1d4fa508cf2f0833cb50f6ec030e5f124"
+    },
+    {
+      "path": "helpers/contact.mjs",
+      "sha256": "92e13903f4719e1e8be2af74e6297d101ef8e3d537f33b7d0ffe9a19b21fc9e6"
+    },
+    {
+      "path": "helpers/harbor.mjs",
+      "sha256": "e0c130d466704eb7efa87f36d57f7ce546c8874747205724f73622d20f3aa45e"
+    },
+    {
+      "path": "helpers/ink.mjs",
+      "sha256": "56399b4a8922547c4e2073514bb24d5ad223a57790d03d2157ce1ec4c432bca3"
+    },
+    {
+      "path": "helpers/interface.mjs",
+      "sha256": "88df5e81af23a33dad1a7fb3a7328a9fa23f55cf194167a25cde250e5776ca13"
+    },
+    {
+      "path": "helpers/proof.mjs",
+      "sha256": "5e2b59174b84483d4ff64a703696e7f546349087a197acf8e51ed15ff1b5a26f"
+    },
+    {
+      "path": "helpers/tube.mjs",
+      "sha256": "b1e4bc5313ca7462ddd80e4ef2e887bf34a363cbd9eecdafb28018106c139c65"
+    },
+    {
+      "path": "references/acting.md",
+      "sha256": "003de3ddd44f11d5035cf8084b590fc2ff8fdb79cd18af04324125709c189e8e"
+    },
+    {
+      "path": "references/checks.md",
+      "sha256": "2e1db1b4944e0db752184ebccf7ffdb278183b325f2ae05c470af90b92d2bc5a"
+    },
+    {
+      "path": "references/drawing.md",
+      "sha256": "812ac63bd38e24baf7306f9fab070635f7f38b1d24b314fffca6ccfdf83483ad"
+    },
+    {
+      "path": "references/interface.md",
+      "sha256": "a47a7ab2aabd3e2c50c5fa05dd1c2721ede37bd13a4276d9abad6d75b1f1508e"
+    },
+    {
+      "path": "references/play.md",
+      "sha256": "61d5f78e985fc9404d9969705b8df07107ead0c02b1f646c0163c8f1ccde6ab4"
+    },
+    {
+      "path": "references/workshop.md",
+      "sha256": "8e5a3ed2cde307ba19c37c2c7d48a32a24d396cdfb823cec418324b2425c93e2"
+    }
+  ]
+}

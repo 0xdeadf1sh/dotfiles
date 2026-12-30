@@ -1,0 +1,10 @@
+{
+  "name": "opengame-depth",
+  "digest": "5ab47ec7e8029f12bb6df1a46ef486faac566d985d70a6eb23d289d6c48378c9",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "c587dae4fe560655e42ea4ec3a6da62b015992133d10014518b77e648ceef1e3"
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 ---
-name: t1dmdroid-install
+name: polyphemus-install
 description: >-
-  Build T1DMDROID and install it on the phone without freezing this machine. Read BEFORE any
-  `./gradlew`, `cargo build`, `cargo test`, `android describe` or APK install in T1DMDROID, on
+  Build Polyphemus and install it on the phone without freezing this machine. Read BEFORE any
+  `./gradlew`, `cargo build`, `cargo test`, `android describe` or APK install in Polyphemus, on
   either branch. Covers the resource-capped build wrapper, one-build-at-a-time order, finding the
   APK without Gradle, adb install, relaunch, service check, and killing leftover build processes.
 ---
 
-# T1DMDROID: build and install
+# Polyphemus: build and install
 
 Machine: 32 cores, 15 GiB RAM, live desktop. Uncapped builds froze it.
 
@@ -34,7 +34,7 @@ systemd-run --user --scope --quiet \
 - `MemoryMax` covers the whole scope: heap, metaspace, aapt2, cargo, page cache. 2500m heap fits; R8
   passes at that size. Over the cap, the build is OOM-killed and the desktop is untouched.
 - `in-process`: no separate Kotlin compiler daemon.
-- `PATH=` and `env -u JAVA_HOME`: why they matter is in T1DMDROID `CLAUDE.md`.
+- `PATH=` and `env -u JAVA_HOME`: why they matter is in Polyphemus `CLAUDE.md`.
 - Run it with `run_in_background`, then wait for the completion notification. Don't poll.
 
 ## Cargo wrapper
@@ -48,13 +48,12 @@ systemd-run --user --scope --quiet \
 
 ## Order
 
-`private` = `../T1DMDROID`. `main` = worktree `~/.cache/t1dm/droid-main`. Never `git checkout main`.
+`private` = `~/Desktop/polyphemus-android`. `main` = worktree `~/.cache/polyphemus/polyphemus-main`. Never `git checkout main`.
 
 1. Commit on both branches first, version bump included, so the build carries the right version.
-2. `main`: `:app:assemblePersonalRelease`, plus `:app:assemblePublicRelease` if flavour-gated code
-   changed. Proves it compiles. Don't install it.
-3. `private`: `:app:assemblePersonalRelease` plus the test gates the change touches. This APK goes on
-   the phone.
+2. `main`: `:app:assemblePublicRelease`, with `-Ppolyphemus.fhe.stub=true` (the worktree has no
+   OpenFHE).
+3. `private`: `:app:assemblePersonalRelease` plus the test gates the change touches.
 4. After each build:
 
    ```sh
@@ -63,7 +62,7 @@ systemd-run --user --scope --quiet \
    ```
 
    Anything listed: `kill <pid>`. Prefer `kill` over `./gradlew --stop`, which starts another JVM.
-5. Install. Last step of the task.
+5. Install both APKs. Last step of the task.
 
 ## Stopping a build
 
@@ -79,26 +78,39 @@ Never `pkill -f` with a pattern that is also in your own command line: it kills 
 ## Find the APK
 
 ```sh
-cat app/build/outputs/apk/personal/release/output-metadata.json   # versionCode, versionName, outputFile
+cat app/build/outputs/apk/<flavour>/release/output-metadata.json   # versionCode, versionName, outputFile
 ```
 
 `versionCode` must match `app/build.gradle.kts`.
 
 ## Install
 
+Both branches go on the phone every time, as two apps, never a third:
+
+| APK | Package |
+| --- | --- |
+| `private` `apk/personal/release/app-personal-release.apk` | `com.t1dm.app` |
+| `main` `apk/public/release/app-public-release.apk` | `com.t1dm.app.main.pub` |
+
 The phone is the user's CGM monitor. An install stops the monitoring service until the app is
 relaunched.
 
 ```sh
 adb get-state                     # fails: nothing attached; skip install, say so, not a failure
-adb install -r app/build/outputs/apk/personal/release/app-personal-release.apk
-adb shell am start -n com.t1dm.app/.MainActivity
+P=~/Desktop/polyphemus-android/app/build/outputs/apk; M=~/.cache/polyphemus/polyphemus-main/app/build/outputs/apk
+adb install -r $M/public/release/app-public-release.apk
+adb install -r $P/personal/release/app-personal-release.apk      # last: the daily driver
+for pkg in com.t1dm.app.main.pub com.t1dm.app; do
+  adb shell am start -n "$(adb shell cmd package resolve-activity --brief $pkg </dev/null | tail -1)" </dev/null
+done
 for i in $(seq 10); do
   adb shell dumpsys activity services com.t1dm.app </dev/null | grep -q "isForeground=true" && break
   timeout 3 tail -f /dev/null
 done
 adb shell dumpsys activity services com.t1dm.app </dev/null | grep -m1 isForeground   # want true
-adb shell dumpsys package com.t1dm.app </dev/null | grep -m1 versionName
+for pkg in com.t1dm.app com.t1dm.app.main.pub; do
+  echo "$pkg $(adb shell dumpsys package $pkg </dev/null | grep -m1 versionName)"     # all the new version
+done
 ```
 
 HyperOS install traps: `android-device-testing`.

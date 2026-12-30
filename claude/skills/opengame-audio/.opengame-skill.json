@@ -1,0 +1,22 @@
+{
+  "name": "opengame-audio",
+  "digest": "94fdebd7149e7ed36714dc612d70cb71569abc5b9054648c333a27c360c8aaec",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "d06ca4627d448f96c54ded1ce7dcac868e1b1382e934d634d219003901227ce6"
+    },
+    {
+      "path": "helpers/audio-chain.js",
+      "sha256": "48d684f74671c78819cd0d5f2478c64f4a9676ca9a070b0e4fce329f93eae604"
+    },
+    {
+      "path": "references/mix-notes.md",
+      "sha256": "70178e557e388eb99d443255e033dc1ccfb43ee6ddb38467798cfc79d263c61e"
+    },
+    {
+      "path": "references/qa-without-ears.md",
+      "sha256": "0cf526ec97b0a3127e88aff3e5f8c16bf14d3eb7ed0ab9157d6ba136072253f4"
+    }
+  ]
+}

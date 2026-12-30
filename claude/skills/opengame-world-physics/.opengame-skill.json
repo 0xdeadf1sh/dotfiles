@@ -1,0 +1,14 @@
+{
+  "name": "opengame-world-physics",
+  "digest": "f2895bf1c85e00750afc7c4cbba873f5d26ced3842950b3099687d501a590d35",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "74dc78478135bb6cd4c66c28129aaaab2b1b48d57c8d321bbdcf29d2c4b94ef3"
+    },
+    {
+      "path": "references/measured-failures.md",
+      "sha256": "e3cbba13f31a92ae73bc33ccef413276b4c2d98039285d67e393223dc7d2b8e5"
+    }
+  ]
+}

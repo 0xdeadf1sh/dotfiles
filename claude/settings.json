@@ -151,32 +151,7 @@
     "clangd-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true
   },
-  "feedbackDrafts": "notify",
-  "effortLevel": "xhigh",
-  "modelSettings": {
-    "claude-fable-5-1": {
-      "effortLevel": "high"
-    },
-    "claude-opus-5": {
-      "effortLevel": "xhigh"
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    }
-  },
-  "promptSuggestionEnabled": false,
-  "awaySummaryEnabled": false,
-  "askUserQuestionTimeout": "never",
-  "dialogExpiry": "never",
-  "tui": "fullscreen",
-  "voice": {
-    "enabled": true,
-    "mode": "hold"
-  },
-  "timeFormat": "auto",
-  "skipWorkflowUsageWarning": true,
-  "theme": "auto",
-  "editorMode": "vim",
+  "feedbackDrafts": "off",
   "spinnerVerbs": {
     "mode": "replace",
     "verbs": [
@@ -256,10 +231,40 @@
       "Thunking"
     ]
   },
+  "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": 500000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 500000
+    }
+  },
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false,
+  "askUserQuestionTimeout": "never",
+  "dialogExpiry": "never",
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "timeFormat": "auto",
+  "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "editorMode": "vim",
   "autoCompactEnabled": true,
+  "idleCompaction": true,
   "switchModelsOnFlag": false,
   "remoteControlAtStartup": true,
-  "crossSessionInbound": "hold",
+  "crossSessionInbound": "accept",
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
   "voiceEnabled": true

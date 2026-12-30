@@ -165,9 +165,9 @@ def detect_provider() -> str:
 
 
 def glucose() -> str | None:
-    """`t1dmkd prompt` without its readline \\x01 \\x02 fences, or None."""
+    """`polyphemusd prompt` without its readline \\x01 \\x02 fences, or None."""
     try:
-        r = subprocess.run(["t1dmkd", "prompt"],
+        r = subprocess.run(["polyphemusd", "prompt"],
                            capture_output=True, text=True, timeout=0.5)
     except Exception:
         return None

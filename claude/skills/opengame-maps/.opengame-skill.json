@@ -1,0 +1,14 @@
+{
+  "name": "opengame-maps",
+  "digest": "4fb4fa74bf699b3a46d883e4b2648e29b2fc7f8a9039f69081579b5773119f93",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "d51c9b955d0129798110ef5d2c3765611f527948278ad04df8513b34cb581958"
+    },
+    {
+      "path": "references/map-spec.md",
+      "sha256": "c4e75dfa234c4ca64ae07fecfa2fb5b4cf0310bb1619ab3865a205048879f74c"
+    }
+  ]
+}

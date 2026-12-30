@@ -1,0 +1,18 @@
+{
+  "name": "opengame-production",
+  "digest": "5d703a4f6986189eed1a4530befe3cb38a905423ce156f2006992cd2d4a739c3",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "a9df9428a851f82fb11f6922fa826aeb97c53b42deafe58e91441884617185a1"
+    },
+    {
+      "path": "references/team.md",
+      "sha256": "7c55dc1825ff9ac2079e9412e3a4b6791458d89afce626739650c16c69f5cc13"
+    },
+    {
+      "path": "references/templates.md",
+      "sha256": "8e6c359663c63a612deeee4abc5c4cf5177d8e5e00ab0b229f114841f93ec711"
+    }
+  ]
+}

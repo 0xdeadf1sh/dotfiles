@@ -1,0 +1,62 @@
+{
+  "name": "opengame-montage-plan",
+  "digest": "7cfd2f9e0744d7c249f393a3c3872a00bb57ea81c6987f2f92f9dc5e71b71a66",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "79424c18bc1e7799cd470746dcfd53020da5217ea698bc17eeb2c162f4fe2787"
+    },
+    {
+      "path": "references/briefs.md",
+      "sha256": "752b70b47a1af5db4837c3c73ffe7fb10540cd627363b75162ed1722aaadc81a"
+    },
+    {
+      "path": "references/day-one-questions.md",
+      "sha256": "39c0dcf8088b4072560b09f62042da5f3ac5141c56e52a847efe7accd30b173b"
+    },
+    {
+      "path": "references/filmable.md",
+      "sha256": "bd0a93ae372c96486e5a558c2d86af61e0456212c8b1e2d62243ef00f0497c0c"
+    },
+    {
+      "path": "references/measure.md",
+      "sha256": "d6333abdee7205e2d79404562fce825ccef1622d5fd93be8be810ac6503b6216"
+    },
+    {
+      "path": "references/montage-capture.md",
+      "sha256": "603bf9b08709e7b180df014c64e77d3e0cd17982ee2ac0dc0e30c15840df2e18"
+    },
+    {
+      "path": "references/montage-gates.md",
+      "sha256": "0c1a77a9a39fc89ce9d2a3cc6126621503fcdf5685014ace4e51544091821f7f"
+    },
+    {
+      "path": "references/montage-genres.md",
+      "sha256": "c89d9ec8d5dd197bcbe5bc52ecaeaf18db158598c04bc048a2f3d7a950ca1d63"
+    },
+    {
+      "path": "references/montage-grammar.md",
+      "sha256": "963969ebd45bf91735c74bd5170bce39569d22ebd001ea3501e6d1472781a3b5"
+    },
+    {
+      "path": "references/montage-ops.md",
+      "sha256": "e662acbd6f63638bc51af65fb0cab5a4680f02a47ead8b57a288b7a7a9676e54"
+    },
+    {
+      "path": "references/og-snipers-record.md",
+      "sha256": "a3585510f2ed6f7f1e066c831ea6193e0bb5b47856a11dddad3b4753594c56a2"
+    },
+    {
+      "path": "references/owner-eye.md",
+      "sha256": "482fa2c9365582eeb80e9f68c0d980a1dbea6c058bc556f75f1db17ead0c7532"
+    },
+    {
+      "path": "references/reference-study.md",
+      "sha256": "f183a4558e33e28f26cd2d34d94ae47d514d9a1063ae7ad202fb05984ddad684"
+    },
+    {
+      "path": "references/song.md",
+      "sha256": "8ff8c99c70ada47400eee3eb14df4e04cdd285c07567d507ddd3b328126c7868"
+    }
+  ]
+}

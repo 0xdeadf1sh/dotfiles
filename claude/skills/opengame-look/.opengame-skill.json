@@ -1,0 +1,22 @@
+{
+  "name": "opengame-look",
+  "digest": "0c937987fe79262d33151d0551b48c517b69cd09757101365968ea9e0948bc7c",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "600f17a3547db612c243347d281304b9135ff1f52b1845310d7e7b8a81cb139b"
+    },
+    {
+      "path": "references/matching-a-reference.md",
+      "sha256": "faab389789d33bf80f4a54afd7ee150cf2003c7e22699f5763b98d35d4a1f462"
+    },
+    {
+      "path": "references/painterly.md",
+      "sha256": "2ab942a84b99a70e4487aefdd014716921a2f65cd939da2da4834519141d8293"
+    },
+    {
+      "path": "references/post-and-lens.md",
+      "sha256": "1f4aaf5c0fc8d2081d2e8c7722985a4694dc46e07ce46886dad536066a2f3827"
+    }
+  ]
+}

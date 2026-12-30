@@ -675,7 +675,7 @@ def on_stop(state):
     deadline = time.monotonic() + 50
     files = [p for p in state.touched() if os.path.isfile(p)]
     out = check_files(state, files, deadline)
-    if not out:
+    if all(line.endswith(" files not checked, time budget)") for line in out):
         return
     fp = hashlib.sha1("\n".join(out).encode()).hexdigest()
     if state.stop_repeat(fp) > STOP_REPEATS:

@@ -1,0 +1,10 @@
+{
+  "name": "opengame-stability",
+  "digest": "64fc26f0bb356dd07cc42e485657059428cdf1473efb3a9127ba7bc51a9c777f",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "dbe313f651c492f4110e7e69cf1713df444dfd6cbf2360352513c1dcd6476397"
+    }
+  ]
+}

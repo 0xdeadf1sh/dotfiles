@@ -1,0 +1,18 @@
+{
+  "name": "opengame-enemies",
+  "digest": "a15c96003bb4695eee0837f7342af1f07740ddc020d3dfcfecddac988f4bf74b",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "dd6340bed8a5a99d77b71126caabbb79f7db74b7b2431350f1be2b1dc6a0f5b2"
+    },
+    {
+      "path": "references/pacing-and-bots.md",
+      "sha256": "158c1b63ba85d59bb31895e6adfb0cf8df0a610b2bdbf0f852c2d585840caa51"
+    },
+    {
+      "path": "references/threejs.md",
+      "sha256": "3aa3c777f22a04158ca11ec2cfa8c98e685adac35f64d7708e01b9ea3c1e211e"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "opengame-weapons",
+  "digest": "eece86e3d6c01ecba4ee4e9ab07dad69e01f3b58b7adc50aae289f4653bfa75a",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "c6285db27c9bc8ed8cad0169ce7a857d652813aa3eb7b961463e305d2d82e27c"
+    },
+    {
+      "path": "references/handling-numbers.md",
+      "sha256": "f702675591e634b446b70c879fdadc599bec44d8551faa6de78d7c4cbd6a0341"
+    },
+    {
+      "path": "references/reloads-and-hands.md",
+      "sha256": "6a60769abf8ef4534bdfefb8a1cd2f93022c1592a4e4a1430935f47ba69ac823"
+    },
+    {
+      "path": "references/sights-and-scopes.md",
+      "sha256": "2a414c4387963dd9587523175f52a632df43bbfffa88a6408aef76d33b9008ec"
+    },
+    {
+      "path": "references/threejs.md",
+      "sha256": "ea536b17ef914079bdae2cfd30ffa26515ef8511fa862dc6ecf99d9f2ca231bd"
+    }
+  ]
+}

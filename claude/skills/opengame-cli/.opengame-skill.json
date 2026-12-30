@@ -1,0 +1,10 @@
+{
+  "name": "opengame-cli",
+  "digest": "1501121c0e0b6c651701fe2978a1bf34490424579f69ab231dfd622a4ed873af",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "2d1da0a38f7822ecf6db2a6749eaf109cdd27b3b70a1b24c9d260502ba0e6f8a"
+    }
+  ]
+}

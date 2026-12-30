@@ -1,0 +1,14 @@
+{
+  "name": "opengame-assets",
+  "digest": "91d5f30f495c43109fc2df2c711a56ae2f62d13afb864b4e25f5335cd1c00daa",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "34e17909372da73dc4ed4eaed0b050f56472af5a2e42d3b5452886fcdd7729b9"
+    },
+    {
+      "path": "references/pipeline.md",
+      "sha256": "24bc49a1699451f24c8814cd1e27aaf194455e846207d27aead767858b76a777"
+    }
+  ]
+}

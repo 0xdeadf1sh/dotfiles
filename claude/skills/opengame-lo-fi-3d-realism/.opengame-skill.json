@@ -1,0 +1,78 @@
+{
+  "name": "opengame-lo-fi-3d-realism",
+  "digest": "e108afcadd842fb9f401ca8061503272d79a64bf150558913b3a2661e6691144",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "6e7c49f1892c81a9ae5c71664662afd57494c5ffdd16b32f409a8749dbe3b29a"
+    },
+    {
+      "path": "helpers/buttons.mjs",
+      "sha256": "8d1998cb331bd8d5514e7e6f2333948db4aacddc3b8f9402831417f50d031d2c"
+    },
+    {
+      "path": "helpers/figure.mjs",
+      "sha256": "15213d52ffed1b7b3107edd392fe58a1d311d9cf3bbb50ebceab1feac7160744"
+    },
+    {
+      "path": "helpers/form.mjs",
+      "sha256": "6681b6665917222ff4cb1a72e7a25b422d3ec471e613933b7eaf3c888755e1e1"
+    },
+    {
+      "path": "helpers/garment.mjs",
+      "sha256": "582b68d020a0fe519a4c3599febbf7305e8c84e5cff3f7f7fe660c971d14921e"
+    },
+    {
+      "path": "helpers/interface.mjs",
+      "sha256": "50cef74279eb6a678c4fba6c183199b3de4a166d2d094104b4fe56c386ab92e5"
+    },
+    {
+      "path": "helpers/masonry.mjs",
+      "sha256": "2540ab18a859a176167dcad21f87012d5e59189d497e9731b6148237c7e2e68f"
+    },
+    {
+      "path": "helpers/night.mjs",
+      "sha256": "506ff60268aa97caa98c16edae881d9fe31f5ff6900365c4e809360b2dc0338c"
+    },
+    {
+      "path": "helpers/plates.mjs",
+      "sha256": "7a52b64f658c4123000c486b567c882e5437261cfd2e7087e68852ba51e568d0"
+    },
+    {
+      "path": "helpers/portrait.mjs",
+      "sha256": "a1b350d22e561bf62d2fa43780fef41f12c86c1d4ba591c508c0582ec5f611ff"
+    },
+    {
+      "path": "helpers/print.mjs",
+      "sha256": "edf78441fdaebc713d2eb9465d2033582f80f70f59578ea2676ec19bd48a71cc"
+    },
+    {
+      "path": "helpers/shoulder.mjs",
+      "sha256": "d59184f4d3bf4d692f2b80f10bd6d15c33dd046cfb24db31e84df94cb1c5baf5"
+    },
+    {
+      "path": "helpers/tube.mjs",
+      "sha256": "40281453bf2e3b7c11dd18411318ef0558f026a719a93051b65c3df0a271dd79"
+    },
+    {
+      "path": "references/cast.md",
+      "sha256": "8ec3709aab749d4cbaefe8d039b7856abad3920847b589945eee48ec94284feb"
+    },
+    {
+      "path": "references/interface.md",
+      "sha256": "c51861abf53ffa76da20dcb4f12c0b8da6f532651325cf6b553e1df8750b5ebf"
+    },
+    {
+      "path": "references/materials.md",
+      "sha256": "f2f6c4293c96994895fc6c64009fc231838870c732765aa5032ac35311608181"
+    },
+    {
+      "path": "references/play.md",
+      "sha256": "fc32e4f9b7df7238abe0662f26c652bb00ed62b1276952b27b7683fe87652bf3"
+    },
+    {
+      "path": "references/scene.md",
+      "sha256": "2ae2cbbfafa80cb7fc9948b258a8384c7a12186a8f40c2bd89d2bce744824811"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "opengame-front-end",
+  "digest": "fff790957c05a6841cfda0996b3ecdcd3b12c14013bb3841f56c74e19144f02a",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "fcada58ad8f4e71c04349f3f5092b9b7b6595c49506fe892b4ede9489d00844e"
+    },
+    {
+      "path": "references/launch.md",
+      "sha256": "87326dc9a8e57665482c5ab9886fefe976c8214b942c8acec14d3071b84772e0"
+    },
+    {
+      "path": "references/menus.md",
+      "sha256": "c6ce2aea7eaba12605a96d315b2867cc717864cb9e3d0ff5bbe549499f504bb6"
+    }
+  ]
+}

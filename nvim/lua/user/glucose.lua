@@ -2,7 +2,7 @@ local utils = require("lualine.utils.utils")
 
 local M = require("lualine.component"):extend()
 
-local DIR = vim.fs.joinpath(vim.env.XDG_STATE_HOME or vim.fs.joinpath(vim.env.HOME, ".local/state"), "t1dmkde")
+local DIR = vim.fs.joinpath(vim.env.XDG_STATE_HOME or vim.fs.joinpath(vim.env.HOME, ".local/state"), "polyphemus-kde")
 
 local runs = {}
 local timer, watcher
@@ -33,7 +33,7 @@ local function parse(s)
 end
 
 local function refresh()
-	pcall(vim.system, { "t1dmkd", "prompt" }, { text = true }, function(res)
+	pcall(vim.system, { "polyphemusd", "prompt" }, { text = true }, function(res)
 		vim.schedule(function()
 			runs = res.code == 0 and parse(res.stdout or "") or {}
 			require("lualine").refresh()
@@ -42,7 +42,7 @@ local function refresh()
 end
 
 local function start()
-	if timer or vim.fn.executable("t1dmkd") == 0 then
+	if timer or vim.fn.executable("polyphemusd") == 0 then
 		return
 	end
 	timer = vim.uv.new_timer()

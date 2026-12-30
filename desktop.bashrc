@@ -28,10 +28,10 @@ alias lr='ll -R'
 alias less='less -R'
 
 # safety aliases
-alias cp='cp -i'
-alias mv='mv -i'
-alias rm='rm -I'
-alias ln='ln -i'
+alias cp='cp -iv'
+alias mv='mv -iv'
+alias rm='rm -Iv'
+alias ln='ln -iv'
 alias vi='nvim'
 alias view='vi -M'
 
@@ -51,8 +51,8 @@ export EDITOR=/usr/bin/nvim
 export VISUAL=/usr/bin/nvim
 export PAGER=/usr/bin/less
 
-# nice-looking prompt, led by the BG reading where t1dmkd (T1DMKDE) runs, else a penguin
-mark='$(command -v t1dmkd >/dev/null && t1dmkd prompt 2>/dev/null || printf "🐧")'
+# nice-looking prompt
+mark='$(command -v polyphemusd >/dev/null && polyphemusd prompt 2>/dev/null || printf "🐧")'
 if [ $USER == "root" ]; then
     user='\[\033[1;38;2;255;59;59m\]'
 else
@@ -73,9 +73,6 @@ export GPG_TTY=$(tty)
 # enable multi-threaded compilation
 alias make='make -j8'
 
-# update tags file
-alias update-tags="ctags -o $HOME/.tags -R /usr/include /usr/local/include"
-
 # renderdoc stuff
 export ENABLE_VULKAN_RENDERDOC_CAPTURE=0
 export RENDERDOC_HOOK_EGL=0
@@ -85,9 +82,6 @@ export PICO_SDK_PATH=/usr/share/pico-sdk
 
 # disable accidental writes
 set -o noclobber
-
-# add slang and claude code
-export PATH=$PATH:$HOME/Desktop/slang/bin:$HOME/.local/bin:$HOME/Android/Sdk/platform-tools:$HOME/Desktop/android-studio/jbr/bin/
 
 # make man pages beautiful
 export MANPAGER="sh -c 'sed -u -e \"s/\\x1B\[[0-9;]*m//g; s/\\x1B\]8;;[^\\x1B]*\\x1B.//g; s/.\\x08//g\" | bat -p -lman'"
@@ -102,7 +96,7 @@ help() {
 export GGML_CUDA_ENABLE_UNIFIED_MEMORY=1
 
 # increase the size of tracy's UI
-export TRACY_DPI_SCALE=1.5
+export TRACY_DPI_SCALE=1.25
 
 # force firefox to use the wayland backend
 export MOZ_WAYLAND=1
@@ -110,9 +104,7 @@ export MOZ_WAYLAND=1
 # GCC stuff
 export ASAN_OPTIONS=use_sigaltstack=0
 
-# claude stuff
-# export ANTHROPIC_BASE_URL="http://100.76.171.58:3000"
-# export ANTHROPIC_AUTH_TOKEN="llama-cpp"
-# export ANTHROPIC_API_KEY=""
+# suppress dbus warnings
+export LSAN_OPTIONS=suppressions=lsan.supp
 
 # source /opt/esp-idf/export.sh
